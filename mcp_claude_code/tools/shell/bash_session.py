@@ -239,7 +239,7 @@ class BashSession:
             start_directory=self.work_dir,
         )
         self.pane = self.window.active_pane
-        _initial_window.kill_window()
+        _initial_window.kill()
 
         assert self.pane
 
@@ -277,7 +277,7 @@ class BashSession:
         if self._closed or not self.session:
             return
         try:
-            self.session.kill_session()
+            self.session.kill()
         except Exception:
             pass  # Ignore cleanup errors
         self._closed = True

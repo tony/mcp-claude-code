@@ -516,14 +516,14 @@ class TestBashSessionCleanup:
         # Call close
         session.close()
 
-        # Should call kill_session and set _closed
-        mock_session.kill_session.assert_called_once()
+        # Should call kill and set _closed
+        mock_session.kill.assert_called_once()
         assert session._closed is True
 
-        # Second call should not call kill_session again
+        # Second call should not call kill again
         mock_session.reset_mock()
         session.close()
-        mock_session.kill_session.assert_not_called()
+        mock_session.kill.assert_not_called()
 
     def test_bash_session_del_cleanup(self, temp_work_dir):
         """Test BashSession __del__ cleanup."""
@@ -541,7 +541,7 @@ class TestBashSessionCleanup:
 
         # Mock session to raise exception
         mock_session = MagicMock()
-        mock_session.kill_session.side_effect = Exception("Test exception")
+        mock_session.kill.side_effect = Exception("Test exception")
         session.session = mock_session
         session._closed = False
 
